@@ -1,103 +1,78 @@
-import Image from "next/image";
 
-export default function Home() {
+import React from 'react'
+import Link from 'next/link'
+import { Globe, Sparkles, Code } from 'lucide-react'
+
+const CategoriesPage = () => {
+  const categories = [
+    {
+      id: 1,
+      title: 'Websites',
+      description: 'Modern websites with smooth scroll, animations & creative layouts.',
+      href: '/websites',
+      color: 'from-blue-200 to-indigo-300',
+      icon: Globe,
+    },
+    {
+      id: 2,
+      title: 'Shaders',
+      description: 'Interactive WebGL and Three.js shader experiments.',
+      href: '/shaders',
+      color: 'from-teal-200 to-cyan-300',
+      icon: Code,
+    },
+    {
+      id: 3,
+      title: 'Effects',
+      description: 'Creative text and hover effects using GSAP & CSS.',
+      href: '/effects',
+      color: 'from-rose-200 to-pink-300',
+      icon: Sparkles,
+    },
+  ]
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 text-gray-800 overflow-hidden">
+      <div className="relative z-10 container mx-auto px-6 py-20">
+        <div className="text-center mb-20 animate-fade-in">
+          <h1 className="text-6xl font-medium mb-6 text-gray-700">
+            Explore Categories
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Choose a category to explore creative websites, shader experiments, and interactive effects.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Category Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+          {categories.map((cat, i) => {
+            const Icon = cat.icon
+            return (
+              <Link
+                key={cat.id}
+                href={cat.href}
+                className="group relative cursor-pointer block transform transition-all duration-300 hover:scale-[1.03]"
+              >
+                <div className={`rounded-2xl bg-white shadow-xl border border-gray-200 hover:border-blue-300 p-10 transition-all duration-300`}>
+                  <div className={`p-4 rounded-xl bg-gradient-to-br ${cat.color} w-fit mb-6`}>
+                    <Icon className="w-8 h-8" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3 group-hover:text-blue-600 transition-colors duration-300">
+                    {cat.title}
+                  </h3>
+                  <p className="text-gray-500 mb-6">{cat.description}</p>
+                  <div className="flex items-center gap-2 text-blue-600 font-semibold group-hover:gap-4 transition-all duration-300">
+                    <span>View Projects</span>
+                    <span>→</span>
+                  </div>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      </div>
     </div>
-  );
+  )
 }
+
+export default CategoriesPage
